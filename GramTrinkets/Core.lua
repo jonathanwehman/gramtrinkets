@@ -1,6 +1,6 @@
 -- Gram Trinkets: settings, fonts and the shared flat style (same look as Gram Frames / Gram Combat).
 local ADDON, ns = ...
-ns.version = "1.0.0"
+ns.version = "1.1.0"
 
 ns.FLAT = "Interface\\Buttons\\WHITE8X8"
 ns.ACCENT = { 1, 0.31, 0.64 }        -- ff4fa3
@@ -28,7 +28,17 @@ ns.defaults = {
     procColor = { 1, 0.31, 0.64, 1 },
     matchEUI = true,                   -- copy EllesmereUI's border size / color when it's running
     reverse = false,                   -- false: trinket 1 left, trinket 2 right
-    hideOOC = false,
+    visibility = "ALWAYS",             -- ALWAYS, COMBAT (only in combat), NOCOMBAT (only out of combat)
+    vertical = false,                  -- stack the two trinkets top to bottom
+    bgOn = false,                      -- dark box behind the bar
+    bgColor = { 0.05, 0.05, 0.06, 0.8 },
+    opacity = 100,                     -- whole bar, percent
+    borderStyle = "SOLID",             -- SOLID or NONE
+    zoom = 0.08,                       -- icon art zoom (0 = full art with the game's edge)
+    shape = "SQUARE",                  -- SQUARE or CROPPED (wider than tall)
+    crop = 15,                         -- CROPPED: percent cut from the height
+    durColor = { 1, 1, 1, 1 },         -- cooldown timer color
+    showDur = true,
 }
 
 local function Copy(t)
@@ -52,8 +62,13 @@ function ns.InitDB()
     GramTrinketsDB.shared = GramTrinketsDB.shared or {}
     GramTrinketsCharDB.profile = GramTrinketsCharDB.profile or {}
     if GramTrinketsCharDB.useShared == nil then GramTrinketsCharDB.useShared = true end
-    Fill(GramTrinketsDB.shared, ns.defaults)
-    Fill(GramTrinketsCharDB.profile, ns.defaults)
+    for _, t in ipairs({ GramTrinketsDB.shared, GramTrinketsCharDB.profile }) do
+        if t.hideOOC ~= nil then
+            if t.hideOOC and t.visibility == nil then t.visibility = "COMBAT" end
+            t.hideOOC = nil
+        end
+        Fill(t, ns.defaults)
+    end
     ns.ApplyProfile()
 end
 
@@ -193,10 +208,33 @@ end
 function ns.BorderLook()
     local db = ns.db
     local size, c = db.border, db.borderColor
+    if db.borderStyle == "NONE" then return 0, 0, 0, 0, 0 end
     if db.matchEUI and AddonLoaded("EllesmereUI") then
         return math.max(1, size), 0, 0, 0, 1
     end
     return size, c[1], c[2], c[3], c[4] or 1
+end
+
+-- real icon size after the shape setting, plus the art crop to match
+function ns.IconSize()
+    local db = ns.db
+    local w, h = db.width, db.height
+    if db.shape == "CROPPED" then h = math.max(8, math.floor(h * (1 - (db.crop or 0) / 100) + 0.5)) end
+    return w, h
+end
+
+function ns.TexCoords(w, h)
+    local z = math.max(0, math.min(0.3, ns.db.zoom or 0.08))
+    local l, r, t, b = z, 1 - z, z, 1 - z
+    if w > h then
+        local keep = (b - t) * (h / w)
+        local mid = 0.5
+        t, b = mid - keep / 2, mid + keep / 2
+    elseif h > w then
+        local keep = (r - l) * (w / h)
+        l, r = 0.5 - keep / 2, 0.5 + keep / 2
+    end
+    return l, r, t, b
 end
 
 -------------------------------------------------------------------------------

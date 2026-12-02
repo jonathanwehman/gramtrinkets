@@ -2,7 +2,7 @@
 ## Title: |cffff4fa3Gram|r Trinkets
 ## Notes: Your two trinkets above your player frame. Left-click to use, right-click to swap. /gt
 ## Author: Jon (Grahamaton)
-## Version: 1.0.0
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\GramTrinkets\Media\icon
 ## Category: Combat
 ## X-Category: Combat

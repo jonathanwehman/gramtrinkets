@@ -4,7 +4,7 @@
 
 Your two trinkets as clean little icons right above your player frame, for **WoW Forever**. Same dark look as Gram Frames and Gram Combat, and it matches EllesmereUI.
 
-**Version 1.0.0 (beta)** · Interface 16001 · type `/gt` in game
+**Version 1.1.0 (beta)** · Interface 16001 · type `/gt` in game
 
 ## Install
 

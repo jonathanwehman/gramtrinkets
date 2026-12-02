@@ -91,6 +91,8 @@ local function PaintIcon(b)
     b.icon:ClearAllPoints()
     b.icon:SetPoint("TOPLEFT", size, -size)
     b.icon:SetPoint("BOTTOMRIGHT", -size, size)
+    local w, h = ns.IconSize()
+    b.icon:SetTexCoord(ns.TexCoords(w, h))
 end
 
 -------------------------------------------------------------------------------
@@ -179,14 +181,15 @@ local function ShowFlyout(owner)
         for i, ic in ipairs(FAKE_ICONS) do list[i] = { icon = ic, fake = true } end
     end
     for _, b in ipairs(flyBtns) do b:Hide() end
-    local w, h, sp = db.width, db.height, db.spacing
-    local up = db.growth ~= "DOWN"
+    local w, h = ns.IconSize()
+    local sp = db.spacing
+    local dir = db.growth or "UP"
+    local horiz = dir == "LEFT" or dir == "RIGHT"
     flyout:ClearAllPoints()
-    if up then
-        flyout:SetPoint("BOTTOM", owner, "TOP", 0, sp)
-    else
-        flyout:SetPoint("TOP", owner, "BOTTOM", 0, -sp)
-    end
+    if dir == "DOWN" then flyout:SetPoint("TOP", owner, "BOTTOM", 0, -sp)
+    elseif dir == "LEFT" then flyout:SetPoint("RIGHT", owner, "LEFT", -sp, 0)
+    elseif dir == "RIGHT" then flyout:SetPoint("LEFT", owner, "RIGHT", sp, 0)
+    else flyout:SetPoint("BOTTOM", owner, "TOP", 0, sp) end
     local n = math.min(#list, 12)
     for i = 1, n do
         local b = FlyButton(i)
@@ -195,11 +198,10 @@ local function ShowFlyout(owner)
         PaintIcon(b)
         b.icon:SetTexture(list[i].icon or EMPTY_ICON)
         b:ClearAllPoints()
-        if up then
-            b:SetPoint("BOTTOM", flyout, "BOTTOM", 0, (i - 1) * (h + sp))
-        else
-            b:SetPoint("TOP", flyout, "TOP", 0, -(i - 1) * (h + sp))
-        end
+        if dir == "DOWN" then b:SetPoint("TOP", flyout, "TOP", 0, -(i - 1) * (h + sp))
+        elseif dir == "LEFT" then b:SetPoint("RIGHT", flyout, "RIGHT", -(i - 1) * (w + sp), 0)
+        elseif dir == "RIGHT" then b:SetPoint("LEFT", flyout, "LEFT", (i - 1) * (w + sp), 0)
+        else b:SetPoint("BOTTOM", flyout, "BOTTOM", 0, (i - 1) * (h + sp)) end
         b:Show()
     end
     flyout.none:SetShown(n == 0)
@@ -208,7 +210,7 @@ local function ShowFlyout(owner)
         flyout:SetSize(math.max(w, flyout.none:GetStringWidth() + 8), 16)
         flyout.none:ClearAllPoints(); flyout.none:SetPoint("CENTER")
     else
-        flyout:SetSize(w, n * h + (n - 1) * sp)
+        if horiz then flyout:SetSize(n * w + (n - 1) * sp, h) else flyout:SetSize(w, n * h + (n - 1) * sp) end
     end
     flyFor = owner
     flyout:Show()
@@ -331,9 +333,12 @@ end
 
 local function StyleCountdown(b)
     local db = ns.db
+    if b.cd.SetHideCountdownNumbers then b.cd:SetHideCountdownNumbers(not db.showDur) end
     local fs = b.cd.GetCountdownFontString and b.cd:GetCountdownFontString()
     if fs then
         fs:SetFont(ns.Font(), db.fontSize, "OUTLINE")
+        local c = db.durColor or { 1, 1, 1 }
+        fs:SetTextColor(c[1], c[2], c[3], 1)
         fs:ClearAllPoints(); fs:SetPoint("CENTER", 0, 0)
     end
     b.proc:SetFont(ns.Font(), math.max(8, db.fontSize - 2), "OUTLINE")
@@ -361,22 +366,43 @@ function ns.Layout()
     if InCombat() then pending = true; return end
     pending = false
     local db = ns.db
-    local w, h, sp = db.width, db.height, db.spacing
-    holder:SetSize(w * 2 + sp, h)
+    local w, h = ns.IconSize()
+    local sp = db.spacing
+    if db.vertical then holder:SetSize(w, h * 2 + sp) else holder:SetSize(w * 2 + sp, h) end
     local order = db.reverse and { buttons[14], buttons[13] } or { buttons[13], buttons[14] }
     for i, b in ipairs(order) do
         b:SetSize(w, h)
         b:ClearAllPoints()
-        b:SetPoint("LEFT", holder, "LEFT", (i - 1) * (w + sp), 0)
+        if db.vertical then
+            b:SetPoint("TOP", holder, "TOP", 0, -(i - 1) * (h + sp))
+        else
+            b:SetPoint("LEFT", holder, "LEFT", (i - 1) * (w + sp), 0)
+        end
         PaintIcon(b)
         StyleCountdown(b)
     end
+    -- background box behind the bar
+    if not holder.bg then
+        holder.bg = holder:CreateTexture(nil, "BACKGROUND", nil, -8)
+        holder.bg:SetTexture(ns.FLAT)
+    end
+    local pad = 2
+    holder.bg:ClearAllPoints()
+    holder.bg:SetPoint("TOPLEFT", -pad, pad)
+    holder.bg:SetPoint("BOTTOMRIGHT", pad, -pad)
+    local bc = db.bgColor
+    holder.bg:SetVertexColor(bc[1], bc[2], bc[3], bc[4] or 0.8)
+    holder.bg:SetShown(db.bgOn and true or false)
+    holder:SetAlpha(math.max(0, math.min(100, db.opacity or 100)) / 100)
     Place()
-    if db.hideOOC and not testing then
-        RegisterStateDriver(holder, "visibility", "[combat] show; hide")
-    else
+    local vis = db.visibility or "ALWAYS"
+    if testing or vis == "ALWAYS" then
         UnregisterStateDriver(holder, "visibility")
         holder:Show()
+    elseif vis == "COMBAT" then
+        RegisterStateDriver(holder, "visibility", "[combat] show; hide")
+    else
+        RegisterStateDriver(holder, "visibility", "[combat] hide; show")
     end
     if flyout and flyout:IsShown() and flyFor then ShowFlyout(flyFor) end
     if ns.mover and ns.mover:IsShown() then ns.mover:SetAllPoints(holder) end
