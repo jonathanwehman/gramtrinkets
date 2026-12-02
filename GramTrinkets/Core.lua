@@ -212,7 +212,8 @@ ev:SetScript("OnEvent", function(self, event, name)
 end)
 
 SLASH_GRAMTRINKETS1 = "/gt"
-SLASH_GRAMTRINKETS2 = "/gramtrinkets"
+SLASH_GRAMTRINKETS2 = "/gtrink"
+SLASH_GRAMTRINKETS3 = "/gramtrinkets"
 SlashCmdList.GRAMTRINKETS = function(msg)
     msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
     if msg == "unlock" or msg == "move" then

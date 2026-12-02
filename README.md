@@ -27,6 +27,6 @@ Your two trinkets as clean little icons right above your player frame, for **WoW
 - Shared settings for all characters, or per character
 - Test Mode and Unlock & Move buttons
 
-Other commands: `/gt test`, `/gt unlock`, `/gt lock`, `/gt reset`.
+Also `/gramtrinkets`. Other commands: `/gt test`, `/gt unlock`, `/gt lock`, `/gt reset`.
 
 Expressway (the default font) is picked up from EllesmereUI or ElvUI if you have it. Gram Trinkets never ships it.
