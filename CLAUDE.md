@@ -6,5 +6,5 @@ Jonathan is not technical: keep reports short and plain. Same family as Gram Fra
 1. Bump `## Version:` in `GramTrinkets/GramTrinkets.toc`, `ns.version` in `GramTrinkets/Core.lua`, the `Version` line in `README.md`. Add a `CHANGELOG.md` entry.
 2. Update `images/gramtrinkets-preview.png` when the look changes (real game icons only).
 3. Rebuild the zip from the repo root: `rm -f GramTrinkets.zip && zip -qr GramTrinkets.zip GramTrinkets -x '*.ttf' '*.otf' '*Expressway*'` and check `unzip -l` has no font files. Expressway is a paid font: never commit or zip it.
-4. Commit as `Jon <jonathan.wehman@gmail.com>`, push to main, check the live zip, then run "Upload to CurseForge" (`curseforge.yml`) once the CurseForge project exists (set CF_PROJECT_ID in the workflow + CF_API_TOKEN secret).
+4. Commit as `Jon <jonathan.wehman@gmail.com>`, push to main, check the live zip, then run "Upload to CurseForge" (`curseforge.yml`) (CurseForge project 1845221, https://www.curseforge.com/wow/addons/gram-trinkets; needs the CF_API_TOKEN repo secret).
 5. Remind Jonathan: GitHub-download users replace the folder in `_forever_\Interface\AddOns`, then /reload.
