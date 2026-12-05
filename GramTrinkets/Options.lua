@@ -9,7 +9,15 @@ local ROW_BG   = { 0.115, 0.118, 0.128 }
 local BOX_BG   = { 0.085, 0.088, 0.096 }
 local BOX_EDGE = { 0.26, 0.27, 0.29 }
 local LINE     = { 1, 1, 1 }
-local ROUND = "Interface\\CHARACTERFRAME\\TempPortraitAlphaMask"
+local CIRCLE = "Interface\\AddOns\\GramTrinkets\\Media\\circle"
+local PILL = "Interface\\AddOns\\GramTrinkets\\Media\\pill"
+
+-- let round art scale smoothly instead of snapping to whole pixels
+local function Smooth(t)
+    if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) end
+    if t.SetTexelSnappingBias then t:SetTexelSnappingBias(0) end
+    return t
+end
 
 local panel, content
 local refreshers = {}
@@ -31,11 +39,10 @@ end
 
 local function Round(parent, size, col, layer)
     local t = parent:CreateTexture(nil, layer or "OVERLAY")
-    t:SetTexture(ns.FLAT)
+    t:SetTexture(CIRCLE, "CLAMP", "CLAMP", "TRILINEAR")
     t:SetVertexColor(col[1], col[2], col[3], col[4] or 1)
     t:SetSize(size, size)
-    if t.SetMask then pcall(t.SetMask, t, ROUND) end
-    return t
+    return Smooth(t)
 end
 
 -- little chevron made of two rotated bars
@@ -58,18 +65,16 @@ end
 -------------------------------------------------------------------------------
 local function Toggle(parent, get, set)
     local f = CreateFrame("Button", nil, parent)
-    f:SetSize(34, 18)
-    local track = Round(f, 18, { 0.32, 0.32, 0.35 }, "BACKGROUND")
-    track:ClearAllPoints(); track:SetPoint("LEFT")
-    local track2 = Round(f, 18, { 0.32, 0.32, 0.35 }, "BACKGROUND")
-    track2:ClearAllPoints(); track2:SetPoint("RIGHT")
-    local mid = ns.Tex(f, "BACKGROUND", { 0.32, 0.32, 0.35 })
-    mid:SetPoint("TOPLEFT", 9, 0); mid:SetPoint("BOTTOMRIGHT", -9, 0)
+    f:SetSize(36, 18)
+    local track = f:CreateTexture(nil, "BACKGROUND")
+    track:SetTexture(PILL, "CLAMP", "CLAMP", "TRILINEAR")
+    track:SetAllPoints()
+    Smooth(track)
     local knob = Round(f, 14, { 0.96, 0.96, 0.98 }, "OVERLAY")
     function f:Refresh()
         self.on = get() and true or false
         local c = self.on and ACCENT or { 0.32, 0.32, 0.35 }
-        for _, t in ipairs({ track, track2, mid }) do t:SetVertexColor(c[1], c[2], c[3], 1) end
+        track:SetVertexColor(c[1], c[2], c[3], 1)
         knob:ClearAllPoints()
         knob:SetPoint(self.on and "RIGHT" or "LEFT", self.on and -2 or 2, 0)
     end
@@ -90,10 +95,10 @@ local function Slider(parent, min, max, step, get, set, width)
     local track = ns.Tex(s, "BACKGROUND", { 0.30, 0.31, 0.33 })
     track:SetHeight(2); track:SetPoint("LEFT"); track:SetPoint("RIGHT")
     local thumb = s:CreateTexture(nil, "OVERLAY")
-    thumb:SetTexture(ns.FLAT)
+    thumb:SetTexture(CIRCLE, "CLAMP", "CLAMP", "TRILINEAR")
     thumb:SetVertexColor(0.97, 0.97, 0.99)
-    thumb:SetSize(13, 13)
-    if thumb.SetMask then pcall(thumb.SetMask, thumb, ROUND) end
+    thumb:SetSize(14, 14)
+    Smooth(thumb)
     s:SetThumbTexture(thumb)
 
     local box = Box(f, 38, 24)

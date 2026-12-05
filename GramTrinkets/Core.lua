@@ -1,6 +1,6 @@
 -- Gram Trinkets: settings, fonts and the shared flat style (same look as Gram Frames / Gram Combat).
 local ADDON, ns = ...
-ns.version = "1.1.0"
+ns.version = "1.1.1"
 
 ns.FLAT = "Interface\\Buttons\\WHITE8X8"
 ns.ACCENT = { 1, 0.31, 0.64 }        -- ff4fa3

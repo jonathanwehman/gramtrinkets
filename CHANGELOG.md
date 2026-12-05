@@ -1,5 +1,8 @@
 # Gram Trinkets changelog
 
+## 1.1.1
+- **Smoother settings window:** the on/off switches, slider knobs and ⋮ dots were jagged. They now use smooth round art.
+
 ## 1.1.0
 - **New settings window, laid out like EllesmereUI's:** section titles, two columns, dropdowns, sliders with a number box you can type in, pill switches, color squares, and ⋮ buttons for extra settings.
 - New settings: Visibility (Always / In Combat / Out of Combat), Bar Opacity, Bar Background with color, Vertical Orientation, Border Style, Border Size with color, Custom Icon Shape (Square or Cropped, with Adjust Crop), Icon Zoom, Duration Size with color, Show Duration.
