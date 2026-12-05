@@ -1,6 +1,6 @@
 -- Gram Trinkets: settings, fonts and the shared flat style (same look as Gram Frames / Gram Combat).
 local ADDON, ns = ...
-ns.version = "1.1.1"
+ns.version = "1.2.0"
 
 ns.FLAT = "Interface\\Buttons\\WHITE8X8"
 ns.ACCENT = { 1, 0.31, 0.64 }        -- ff4fa3
@@ -258,6 +258,8 @@ SlashCmdList.GRAMTRINKETS = function(msg)
         if ns.Unlock then ns.Unlock() end
     elseif msg == "lock" then
         if ns.Lock then ns.Lock() end
+    elseif msg == "sets" or msg == "set" then
+        if ns.ToggleSetsMenu then ns.ToggleSetsMenu() end
     elseif msg == "test" then
         if ns.ToggleTest then ns.ToggleTest() end
     elseif msg == "reset" then

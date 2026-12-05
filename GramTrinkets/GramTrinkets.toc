@@ -2,7 +2,7 @@
 ## Title: |cffff4fa3Gram|r Trinkets
 ## Notes: Your two trinkets above your player frame. Left-click to use, right-click to swap. /gt
 ## Author: Jon (Grahamaton)
-## Version: 1.1.1
+## Version: 1.2.0
 ## IconTexture: Interface\AddOns\GramTrinkets\Media\icon
 ## Category: Combat
 ## X-Category: Combat
@@ -12,4 +12,5 @@
 
 Core.lua
 Bar.lua
+Sets.lua
 Options.lua

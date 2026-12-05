@@ -321,12 +321,16 @@ local function MakeButton(slot)
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetInventoryItem("player", self.slot)
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine("|cffff4fa3Right-click|r swap   |cffff4fa3Shift + right-click|r sets", 0.8, 0.8, 0.8)
         GameTooltip:Show()
         if ns.db.swapMode == "HOVER" and not InCombat() then ShowFlyout(self) end
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
     b:HookScript("OnClick", function(self, button)
-        if button == "RightButton" and ns.db.swapMode ~= "HOVER" then ToggleFlyout(self) end
+        if button == "RightButton" and IsShiftKeyDown() then
+            if ns.ToggleSetsMenu then ns.ToggleSetsMenu(holder) end
+        elseif button == "RightButton" and ns.db.swapMode ~= "HOVER" then ToggleFlyout(self) end
     end)
     return b
 end

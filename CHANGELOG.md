@@ -1,5 +1,9 @@
 # Gram Trinkets changelog
 
+## 1.2.0
+- **Trinket sets.** Shift + right-click either trinket (or type `/gt sets`, or hit **Trinket Sets** in `/gt`) to open your sets. **Save what I'm wearing** names the pair you have on ("Tank", "DPS", "Fire Res"...). Click a set to put both trinkets on. Click one in combat and it goes on the moment combat ends. Right-click a set to delete it. The set you're wearing shows in pink.
+- Sets are saved per character.
+
 ## 1.1.1
 - **Smoother settings window:** the on/off switches, slider knobs and ⋮ dots were jagged. They now use smooth round art.
 

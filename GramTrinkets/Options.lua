@@ -426,9 +426,12 @@ local function Build()
     f.unlock:SetPoint("BOTTOMLEFT", 16, 16)
     f.test = Btn("Test Mode", 120, function() ns.ToggleTest() end)
     f.test:SetPoint("LEFT", f.unlock, "RIGHT", 8, 0)
+    local sets = Btn("Trinket Sets", 120, function() ns.ToggleSetsMenu(f.setsBtn) end)
+    sets:SetPoint("LEFT", f.test, "RIGHT", 8, 0)
+    f.setsBtn = sets
     local reset = Btn("Reset", 90, function() ns.Reset(); ns.RefreshOptions() end)
-    reset:SetPoint("LEFT", f.test, "RIGHT", 8, 0)
-    local hint = ns.Label(f, 11, MUTED, "Left-click: use   ·   Right-click: swap")
+    reset:SetPoint("LEFT", sets, "RIGHT", 8, 0)
+    local hint = ns.Label(f, 11, MUTED, "Right-click: swap   ·   Shift + right-click: sets")
     hint:SetPoint("BOTTOMRIGHT", -18, 24)
 
     panel = f
