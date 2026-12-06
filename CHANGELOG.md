@@ -1,5 +1,12 @@
 # Gram Trinkets changelog
 
+## 1.3.0
+- **Whole-outfit sets.** When you save a set you pick **Whole Outfit** or **Trinkets Only**.
+- **Gram Sets button on your character window** opens your sets.
+- **Spec swaps.** Right-click a set and pick **Wear in (your spec)**. When you switch to that spec, the set goes on by itself (after combat if you're fighting).
+- Right-click a set to **update it to what you're wearing** or delete it.
+- If a piece of a set isn't in your bags, it tells you which one.
+
 ## 1.2.0
 - **Trinket sets.** Shift + right-click either trinket (or type `/gt sets`, or hit **Trinket Sets** in `/gt`) to open your sets. **Save what I'm wearing** names the pair you have on ("Tank", "DPS", "Fire Res"...). Click a set to put both trinkets on. Click one in combat and it goes on the moment combat ends. Right-click a set to delete it. The set you're wearing shows in pink.
 - Sets are saved per character.
