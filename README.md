@@ -31,3 +31,7 @@ Your two trinkets as clean little icons right above your player frame, for **WoW
 Also `/gramtrinkets`. Other commands: `/gt test`, `/gt unlock`, `/gt lock`, `/gt reset`.
 
 Expressway (the default font) is picked up from EllesmereUI or ElvUI if you have it. Gram Trinkets never ships it.
+
+## Thanks
+
+Inspired by **CowClassic** and his clean, minimal UI and addons (Cow's Toolkit, Cow's Summons). He's a huge inspiration for every Gram addon. Catch him on Twitch: [twitch.tv/cowclassic](https://www.twitch.tv/cowclassic)
