@@ -1,5 +1,8 @@
 # Gram Trinkets changelog
 
+## 1.3.1
+- Settings menu now credits **CowClassic** (influenced by his UI and addons). Click the line to get his Twitch link (twitch.tv/cowclassic) to copy.
+
 ## 1.3.0
 - **Whole-outfit sets.** When you save a set you pick **Whole Outfit** or **Trinkets Only**.
 - **Gram Sets button on your character window** opens your sets.

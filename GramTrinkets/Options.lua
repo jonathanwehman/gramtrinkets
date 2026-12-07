@@ -331,6 +331,8 @@ local function Build()
         if t.SetRotation then t:SetRotation(rot) end
     end
     close:SetScript("OnClick", function() f:Hide() end)
+    local cow = ns.CowCredit(head, title, 11)
+    cow:SetPoint("RIGHT", close, "LEFT", -14, 0)
     local hline = ns.Tex(head, "ARTWORK", LINE, 0.06)
     hline:SetHeight(1); hline:SetPoint("BOTTOMLEFT", 12, 0); hline:SetPoint("BOTTOMRIGHT", -12, 0)
 
